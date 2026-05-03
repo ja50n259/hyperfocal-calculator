@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hyperfocal Distance Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Hyperfocal Distance Calculator</h1>
+
+    <form method="POST">
+
+<div class="row">
+    <label>Sensor Type:</label>
+    <select name="sensor" required>
+        <option value="aps_c" {% if request.form.sensor == 'aps_c' %}selected{% endif %}>APS-C (Nikon DX)</option>
+        <option value="full_frame" {% if request.form.sensor == 'full_frame' %}selected{% endif %}>Full Frame (FX)</option>
+    </select>
+</div>
+
+
+<div class="row">
+    <label>Focal Length (mm):</label>
+    <input type="number" name="focal_length" min="1" required value="{{ request.form.focal_length }}">
+</div>
+
+<div class="row">
+    <label>Aperture (f-number):</label>
+    <input type="number" name="aperture" step="0.1" min="1" required value="{{ request.form.aperture }}">
+</div>
+
+<div class="row">
+    <label>Focus Distance (meters):</label>
+    <input type="number" name="focus_distance" step="0.1" min="0.1" value="{{ request.form.focus_distance }}">
+</div>
+
+		
+
+        <button type="submit">Calculate</button>
+		
+		<button type="button" class="reset-btn" onclick="window.location.href='/'">Reset</button>
+
+    </form>
+
+    {% if result %}
+        <div class="results">
+            <h2>Results</h2>
+            <p><strong>Hyperfocal Distance:</strong> {{ result.H }} m</p>
+            <p><strong>Near Limit:</strong> {{ result.near }} m</p>
+            <p><strong>Far Limit:</strong> {{ result.far }}</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
